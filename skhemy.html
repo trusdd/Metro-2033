@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бункер-Д6 • Схемы</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="crt">
+        <div class="terminal">
+            <header>
+                <div class="header-left">БУНКЕР-Д6 • СОВЕРШЕННО СЕКРЕТНО</div>
+                <div class="header-right" id="current-datetime">2143.04.22 • 06:37:19</div>
+            </header>
+            <nav class="main-nav">
+                <a href="menu.html">[МЕНЮ]</a>
+                <a href="dosye.html">ДОСЬЕ</a>
+                <a href="objekty.html">ОБЪЕКТЫ</a>
+                <a href="personnel.html">ЛИЧНЫЕ ДЕЛА</a>
+                <a href="eksperimenty.html">ЭКСПЕРИМЕНТЫ</a>
+                <a href="skhemy.html" class="active">СХЕМЫ</a>
+            </nav>
+            <main class="content paper">
+                <div class="stamp">ГРИФ: К-6</div>
+                <h1>СХЕМЫ МЕТРО • БУНКЕР Д-6</h1>
+                <div class="map-container">
+                    <div class="map-grid">
+                        <div class="level">УРОВЕНЬ 1 [ВХОД]</div>
+                        <div class="level">УРОВЕНЬ 2 [ЛАБОРАТОРИИ]</div>
+                        <div class="level">УРОВЕНЬ 3 [АРХИВ]</div>
+                        <div class="level">УРОВЕНЬ 4 [РЕАКТОР]</div>
+                        <div class="level">УРОВЕНЬ 5 [ОСОБЫЙ ОТДЕЛ]</div>
+                        <div class="level unknown">??? НЕ НАНЕСЕНО ???</div>
+                    </div>
+                    <p class="map-note">* данные требуют уточнения. доступ к чертежам только по допуску 5+</p>
+                </div>
+            </main>
+            <footer>
+                <span class="access-level">УРОВЕНЬ ДОСТУПА: 4 • К-6</span>
+                <span class="cursor-blink">_</span>
+            </footer>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        function updateDateTime() {
+    const now = new Date();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+    
+    const datetimeStr = '2033.' + month + '.' + day + ' • ' + hours + ':' + minutes + ':' + seconds;
+    
+    const el = document.getElementById('current-datetime');
+    if (el) el.textContent = datetimeStr;
+}
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+    </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бункер-Д6 • Эксперименты</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="crt">
+        <div class="terminal">
+            <header>
+                <div class="header-left">БУНКЕР-Д6 • СОВЕРШЕННО СЕКРЕТНО</div>
+                <div class="header-right" id="current-datetime">2143.04.22 • 06:37:19</div>
+            </header>
+            <div style="text-align: right; margin-bottom: 10px;">
+                <a href="menu.html" style="color: #ff6a4d; text-decoration: none; font-size: 1.2rem; border: 1px solid #a55; padding: 5px 15px;">← В МЕНЮ</a>
+            </div>
+            <main class="content paper">
+                <div class="stamp">СОВ. СЕКРЕТНО</div>
+                <h1>ЭКСПЕРИМЕНТЫ Д-6</h1>
+                <div class="log-entry">
+                    <p><span class="date">[2142.10.13]</span> ОБЪЕКТ №112-Д. Попытка нейро-имплантации подопытному. Результат: агрессия, летальный исход. Рекомендовано продолжение.</p>
+                </div>
+                <div class="log-entry">
+                    <p><span class="date">[2142.11.07]</span> ОБЪЕКТ №113-Д. Воздействие "темной материи". Субъект мутировал на месте. Лаборатория 6-Д опечатана.</p>
+                </div>
+                <div class="log-entry">
+                    <p><span class="date">[2143.01.22]</span> ПСИ-операция "Красный туман". Все подопытные погибли. Зафиксирован всплеск. Уровень радиации повышен.</p>
+                </div>
+                <div class="log-entry">
+                    <p><span class="date">[2143.03.01]</span> Начало фазы 3. Изоляты Д-6 показывают стабильность. Требуется больше биоматериала.</p>
+                </div>
+                <div class="stamp small" style="bottom: 10px; right: 10px;">ДОСТУП ЗАКРЫТ</div>
+            </main>
+            <footer>
+                <span class="access-level">УРОВЕНЬ ДОСТУПА: 5 • ОСОБОЙ ВАЖНОСТИ</span>
+                <span class="cursor-blink">_</span>
+            </footer>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        function updateDateTime() {
+    const now = new Date();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+    
+    const datetimeStr = '2033.' + month + '.' + day + ' • ' + hours + ':' + minutes + ':' + seconds;
+    
+    const el = document.getElementById('current-datetime');
+    if (el) el.textContent = datetimeStr;
+}
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+    </script>
+</body>
+</html>

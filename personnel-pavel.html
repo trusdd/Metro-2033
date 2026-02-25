@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бункер-Д6 • Павел</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="crt">
+        <div class="terminal">
+            <header>
+                <div style="text-align: right; margin-bottom: 10px;">
+    <a href="menu.html" style="color: #ff6a4d; text-decoration: none; font-size: 1.2rem; border: 1px solid #a55; padding: 5px 15px;">← В МЕНЮ</a>
+</div>
+                <div class="header-left">БУНКЕР-Д6 • СОВЕРШЕННО СЕКРЕТНО</div>
+                <div class="header-right" id="current-datetime">2143.04.22 • 06:37:19</div>
+            </header>
+            <main class="content paper">
+                <div class="stamp">СОВ. СЕКРЕТНО</div>
+                <a href="personnel.html" style="color: #ff6a4d; text-decoration: none; font-size: 1.2rem;">← НАЗАД К ЛИЧНЫМ ДЕЛАМ</a>
+                <h1>ПАВЕЛ</h1>
+                
+                <div class="personnel-detail">
+                    <div class="personnel-header">
+                        <div class="personnel-photo-large">
+                            <img src="https://preview.redd.it/what-do-you-guys-think-couldve-been-of-pavel-after-the-v0-b1xgfz0cqhvf1.jpeg?auto=webp&s=ac3c82df877c060c3b1b4a80ea5e4c07e5fcd3e8"
+                                 alt="Павел" style="width: 100%; height: 100%; object-fit: cover; border: 3px solid #633; border-radius: 5px;">
+                        </div>
+                        <div class="personnel-info">
+                            <p><span class="info-label">СТАТУС:</span> <span class="status active">АКТИВЕН</span></p>
+                            <p><span class="info-label">УРОВЕНЬ ДОПУСКА:</span> 3</p>
+                            <p><span class="info-label">ПОСЛЕДНИЕ КООРДИНАТЫ:</span> Красная линия</p>
+                            <p><span class="info-label">ФРАКЦИЯ:</span> Красная линия</p>
+                            <p><span class="info-label">ВОЗРАСТ:</span> 30 лет</p>
+                        </div>
+                    </div>
+                    
+                    <div class="personnel-section">
+                        <h2>БИОГРАФИЯ</h2>
+                        <p>Офицер Красной линии. Выполнял специальные задания командования. Участвовал в операциях против других фракций. Известен своей принципиальностью и преданностью идее.</p>
+                    </div>
+                    
+                    <div class="personnel-section">
+                        <h2>СПОСОБНОСТИ И НАВЫКИ</h2>
+                        <ul style="list-style: none; padding-left: 0;">
+                            <li>• Тактическая подготовка</li>
+                            <li>• Разведка</li>
+                            <li>• Политическая работа</li>
+                            <li>• Стрелковая подготовка</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="personnel-section">
+                        <h2>ВООРУЖЕНИЕ</h2>
+                        <ul style="list-style: none; padding-left: 0;">
+                            <li>• Автомат Калашникова</li>
+                            <li>• Пистолет</li>
+                            <li>• Форма офицера</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="personnel-section">
+                        <h2>ПРИМЕЧАНИЯ</h2>
+                        <p>При контакте соблюдать осторожность. Возможна двойная агентура. Дальнейшее наблюдение рекомендуется.</p>
+                    </div>
+                </div>
+            </main>
+            <footer>
+                <span class="access-level">УРОВЕНЬ ДОСТУПА: 3 • СОВ. СЕКРЕТНО</span>
+                <span class="cursor-blink">_</span>
+            </footer>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        function updateDateTime() {
+    const now = new Date();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+    
+    const datetimeStr = '2033.' + month + '.' + day + ' • ' + hours + ':' + minutes + ':' + seconds;
+    
+    const el = document.getElementById('current-datetime');
+    if (el) el.textContent = datetimeStr;
+}
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+    </script>
+</body>
+</html>

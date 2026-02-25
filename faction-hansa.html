@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бункер-Д6 • Ганза</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="crt">
+        <div class="terminal">
+            <header>
+                <div style="text-align: right; margin-bottom: 10px;">
+    <a href="menu.html" style="color: #ff6a4d; text-decoration: none; font-size: 1.2rem; border: 1px solid #a55; padding: 5px 15px;">← В МЕНЮ</a>
+</div>
+                <div class="header-left">БУНКЕР-Д6 • СОВЕРШЕННО СЕКРЕТНО</div>
+                <div class="header-right" id="current-datetime">2143.04.22 • 06:37:19</div>
+            </header>
+            <main class="content paper">
+                <div class="stamp">СОВ. СЕКРЕТНО</div>
+                <a href="dosye.html" style="color: #ff6a4d; text-decoration: none; font-size: 1.2rem;">← НАЗАД К ДОСЬЕ</a>
+                <h1>ГАНЗА</h1>
+                
+                <div class="faction-detail">
+                    <div class="faction-header">
+                        <div class="faction-threat-level">
+                            <span class="threat-badge" style="background: #2a7a2a;">УРОВЕНЬ УГРОЗЫ: НИЗКИЙ</span>
+                        </div>
+                    </div>
+                    
+                    <div class="faction-section">
+                        <h2>ОБЩАЯ ИНФОРМАЦИЯ</h2>
+                        <p>Торговый союз, контролирующий Кольцевую линию. Нейтралитет, торговля, прагматизм. Основная цель — прибыль и стабильность для ведения бизнеса.</p>
+                    </div>
+                    
+                    <div class="faction-section">
+                        <h2>ОБМУНДИРОВАНИЕ И ВООРУЖЕНИЕ</h2>
+                        <ul style="list-style: none; padding-left: 0;">
+                            <li>• Разнообразное стрелковое оружие (в зависимости от наемников)</li>
+                            <li>• Хорошая экипировка охраны караванов</li>
+                            <li>• Бронежилеты, каски</li>
+                            <li>• Средства связи</li>
+                            <li>• Торговое снаряжение, весы, фальшивые деньги</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="faction-section">
+                        <h2>ТАКТИКА ВЕДЕНИЯ БОЯ</h2>
+                        <p>Сами воюют редко, нанимают охрану. При нападении на караваны — жесткий отпор. Предпочитают откупиться, если невыгодно воевать. Хорошо укрепляют свои станции.</p>
+                    </div>
+                    
+                    <div class="faction-section">
+                        <h2>РЕКОМЕНДАЦИИ ПО КОНТАКТУ</h2>
+                        <p>Возможна торговля. Проверять качество товаров. Не доверять полностью. При контакте с охраной — соблюдать нейтралитет. За хорошую плату могут предоставить информацию.</p>
+                    </div>
+                </div>
+            </main>
+            <footer>
+                <span class="access-level">УРОВЕНЬ ДОСТУПА: 3 • СОВ. СЕКРЕТНО</span>
+                <span class="cursor-blink">_</span>
+            </footer>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        function updateDateTime() {
+    const now = new Date();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+    
+    const datetimeStr = '2033.' + month + '.' + day + ' • ' + hours + ':' + minutes + ':' + seconds;
+    
+    const el = document.getElementById('current-datetime');
+    if (el) el.textContent = datetimeStr;
+}
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+    </script>
+</body>
+</html>

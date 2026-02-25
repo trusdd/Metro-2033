@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бункер-Д6 • ПРОЕКТ Д-6 [УРОВЕНЬ 5]</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="project-d6-body">
+    <div class="crt project-d6-crt">
+        <div class="terminal project-d6-terminal">
+            <header class="project-d6-header">
+                <div class="header-left">БУНКЕР-Д6 • ПРОЕКТ "Д-6"</div>
+                <div class="header-right" id="current-datetime">2143.04.22 • 06:37:19</div>
+            </header>
+            <div style="text-align: right; margin-bottom: 10px;">
+                <a href="menu.html" style="color: #ff6a4d; text-decoration: none; font-size: 1.2rem; border: 1px solid #a55; padding: 5px 15px;">← В МЕНЮ</a>
+            </div>
+            <main class="content project-d6-content">
+                <div class="project-d6-container">
+                    <div class="classified-header">
+                        <div class="classified-stamp-left">СОВ. СЕКРЕТНО</div>
+                        <div class="classified-stamp-right">ДОПУСК 5+</div>
+                        <div class="classified-title">ПРОЕКТ "Д-6"</div>
+                        <div class="classified-subtitle">СЕКРЕТНЫЕ РАЗРАБОТКИ БУНКЕРА</div>
+                    </div>
+                    
+                    <div class="d6-warning">
+                        <span class="warning-icon">⚠️</span>
+                        <span class="warning-text">ДОСТУП ТОЛЬКО ДЛЯ ПЕРСОНАЛА С УРОВНЕМ ДОПУСКА 5 И ВЫШЕ</span>
+                        <span class="warning-icon">⚠️</span>
+                    </div>
+                    
+                    <div class="d6-level" id="level-blueprints">
+                        <div class="level-header" onclick="toggleLevel('blueprints')">
+                            <h2>ЧЕРТЕЖИ ЭКСПЕРИМЕНТАЛЬНОГО ОРУЖИЯ</h2>
+                            <span class="level-access">УРОВЕНЬ 5</span>
+                        </div>
+                        <div class="level-content" id="blueprints-content">
+                            <div class="blueprint-item">
+                                <div class="blueprint-title">Изделие "КР-01" (Красный луч)</div>
+                                <div class="blueprint-desc">Экспериментальная винтовка на основе электромагнитного излучения. Пробивает любой бронежилет на дистанции до 300 метров. Требует мощный источник питания. Испытания: 3 успешных, 2 с летальным исходом для оператора.</div>
+                                <div class="blueprint-meta">Статус: [ЗАМОРОЖЕНО] | Последние испытания: 2142.11.23</div>
+                            </div>
+                            <div class="blueprint-item">
+                                <div class="blueprint-title">Изделие "ТЬМА" (Пси-излучатель)</div>
+                                <div class="blueprint-desc">Устройство, воздействующее на психику мутантов. Вызывает панику и дезориентацию. На людях эффект непредсказуем. Три оператора после испытаний помещены в изолятор.</div>
+                                <div class="blueprint-meta">Статус: [ТРЕБУЮТСЯ ДОП. ИСПЫТАНИЯ] | Образцов: 2</div>
+                            </div>
+                            <div class="blueprint-item">
+                                <div class="blueprint-title">Изделие "Д-6/12" (Подземная торпеда)</div>
+                                <div class="blueprint-desc">Буровая установка для пробивания туннелей в завалах. Может использоваться как оружие против крупных мутантов. Радиус поражения 50 метров. Крайне нестабильна.</div>
+                                <div class="blueprint-meta">Статус: [ГОТОВ К ИСПЫТАНИЯМ] | Чертежи: полные</div>
+                            </div>
+                            <div class="blueprint-item">
+                                <div class="blueprint-title">Изделие "ХИМЕРА" (Биологическое оружие)</div>
+                                <div class="blueprint-desc">Попытка создать управляемого мутанта. Образец сбежал на 4 уровень. При встрече - уничтожать. Не поддается контролю.</div>
+                                <div class="blueprint-meta">Статус: [ОПАСНО] | Объект: в розыске</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d6-level" id="level-journals">
+                        <div class="level-header" onclick="toggleLevel('journals')">
+                            <h2>ЛАБОРАТОРНЫЕ ЖУРНАЛЫ</h2>
+                            <span class="level-access">УРОВЕНЬ 5</span>
+                        </div>
+                        <div class="level-content" id="journals-content">
+                            <div class="journal-entry">
+                                <div class="journal-date">2141.03.12</div>
+                                <div class="journal-text">Объект №12 проявил нестабильность. Пришлось ликвидировать. Данные записаны. Продолжаем наблюдения за Объектом №13.</div>
+                                <div class="journal-signature">— Доктор С.</div>
+                            </div>
+                            <div class="journal-entry">
+                                <div class="journal-date">2141.07.29</div>
+                                <div class="journal-text">Сегодня потеряли еще троих. Объект №13 выбрался из клетки. Уровень 4 опечатан. Отправляем группу зачистки.</div>
+                                <div class="journal-signature">— Доктор С.</div>
+                            </div>
+                            <div class="journal-entry">
+                                <div class="journal-date">2141.11.05</div>
+                                <div class="journal-text">Группа зачистки не вернулась. Последнее сообщение: "Оно смотрит на нас. Оно знает". Связь потеряна. Уровень 4 признан опасным.</div>
+                                <div class="journal-signature">— Доктор С. (последняя запись)</div>
+                            </div>
+                            <div class="journal-entry">
+                                <div class="journal-date">2142.01.18</div>
+                                <div class="journal-text">Вскрыли журналы доктора С. после его исчезновения. Он вел двойные записи. Объекты, которые мы считали погибшими, живы. Они там, внизу. Они ждут.</div>
+                                <div class="journal-signature">— Доктор К.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d6-level" id="level-scientists">
+                        <div class="level-header" onclick="toggleLevel('scientists')">
+                            <h2>СПИСОК ЛИКВИДИРОВАННЫХ УЧЕНЫХ</h2>
+                            <span class="level-access">УРОВЕНЬ 5</span>
+                        </div>
+                        <div class="level-content" id="scientists-content">
+                            <div class="scientist-item">
+                                <div class="scientist-name">Доктор Соколов И.П.</div>
+                                <div class="scientist-detail">Руководитель проекта "Биомутация". Ликвидирован 2141.11.23 за попытку побега с секретными данными. Тело не найдено.</div>
+                            </div>
+                            <div class="scientist-item">
+                                <div class="scientist-name">Профессор Вайсман А.Г.</div>
+                                <div class="scientist-detail">Главный инженер. Ликвидирован 2142.02.14 после инцидента на 4 уровне. Причина: заражение неизвестным патогеном.</div>
+                            </div>
+                            <div class="scientist-item">
+                                <div class="scientist-name">Доктор Морозова Е.В.</div>
+                                <div class="scientist-detail">Специалист по пси-излучениям. Ликвидирована 2142.06.30. Находилась в изоляторе 6 месяцев, после чего перестала реагировать на внешние раздражители.</div>
+                            </div>
+                            <div class="scientist-item">
+                                <div class="scientist-name">Академик Петровский Н.Н.</div>
+                                <div class="scientist-detail">Основатель проекта Д-6. Ликвидирован 2139.09.11. Официальная версия: сердечный приступ. Неофициальная: нашел то, что искать не следовало.</div>
+                            </div>
+                            <div class="scientist-item">
+                                <div class="scientist-name">Доктор Ли С.Ч.</div>
+                                <div class="scientist-detail">Приглашенный специалист из Ганзы. Ликвидирован 2142.09.03. Пытался продать чертежи конкурентам. Перехвачен на станции.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d6-level" id="level-deep">
+                        <div class="level-header" onclick="toggleLevel('deep')">
+                            <h2>ЧТО НАШЛИ НА ГЛУБОКИХ УРОВНЯХ</h2>
+                            <span class="level-access">УРОВЕНЬ 5</span>
+                        </div>
+                        <div class="level-content" id="deep-content">
+                            <div class="deep-item">
+                                <div class="deep-title">Уровень 3 (Зона отчуждения)</div>
+                                <div class="deep-desc">Обнаружены остатки лаборатории, где проводились опыты над добровольцами. Все тела мутировали. Найдены журналы, указывающие на существование "ключа" к управлению мутантами.</div>
+                            </div>
+                            <div class="deep-item">
+                                <div class="deep-title">Уровень 4 (Тишина)</div>
+                                <div class="deep-desc">Полное отсутствие звуков. Датчики фиксируют движение, но визуально ничего нет. Три разведгруппы пропали. Последняя успела передать: "Они здесь. Они повсюду. Мы входим в них".</div>
+                            </div>
+                            <div class="deep-item">
+                                <div class="deep-title">Уровень 5 (Бездна)</div>
+                                <div class="deep-desc">Не исследован. Спуск невозможен. Датчики показывают аномально высокий уровень радиации и пси-излучения. Изредка слышны голоса погибших ученых по закрытым каналам связи.</div>
+                            </div>
+                            <div class="deep-item">
+                                <div class="deep-title">Аномалия "Колодец"</div>
+                                <div class="deep-desc">Обнаружена на стыке 3 и 4 уровня. Объект, искажающий пространство. Брошенный в него камень не долетает до дна. Излучает тепло и... что-то похожее на мысли.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d6-footer">
+                        <div class="footer-warning">
+                            ЛЮБАЯ ПОПЫТКА РАЗГЛАШЕНИЯ ИНФОРМАЦИИ КАРАЕТСЯ НЕМЕДЛЕННОЙ ЛИКВИДАЦИЕЙ
+                        </div>
+                        <div class="footer-codes">
+                            <span>Д-6/001</span>
+                            <span>Д-6/002</span>
+                            <span>Д-6/003</span>
+                            <span>Д-6/004</span>
+                            <span>Д-6/005</span>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <footer class="project-d6-footer">
+                <span class="access-level">УРОВЕНЬ ДОСТУПА: 5 • ОСОБОЙ ВАЖНОСТИ</span>
+                <span class="cursor-blink">_</span>
+            </footer>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        function toggleLevel(levelId) {
+            const content = document.getElementById(levelId + '-content');
+            const allContents = document.querySelectorAll('.level-content');
+            
+            allContents.forEach(item => {
+                if (item.id !== levelId + '-content') {
+                    item.style.maxHeight = '0';
+                    item.style.padding = '0 20px';
+                }
+            });
+            
+            if (content.style.maxHeight === '0px' || !content.style.maxHeight) {
+                content.style.maxHeight = content.scrollHeight + 20 + 'px';
+                content.style.padding = '20px';
+            } else {
+                content.style.maxHeight = '0';
+                content.style.padding = '0 20px';
+            }
+        }
+        
+        function updateDateTime() {
+    const now = new Date();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+    
+    const datetimeStr = '2033.' + month + '.' + day + ' • ' + hours + ':' + minutes + ':' + seconds;
+    
+    const el = document.getElementById('current-datetime');
+    if (el) el.textContent = datetimeStr;
+}
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+        
+        window.addEventListener('load', function() {
+            const contents = document.querySelectorAll('.level-content');
+            contents.forEach(content => {
+                content.style.maxHeight = '0';
+                content.style.padding = '0 20px';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бункер-Д6 • Меню</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="crt">
+        <div class="terminal">
+            <header>
+                <div class="header-left">БУНКЕР-Д6 • СОВЕРШЕННО СЕКРЕТНО</div>
+                <div class="header-right" id="current-datetime">2143.04.22 • 06:37:19</div>
+            </header>
+            <nav class="main-nav">
+                <a href="menu.html" class="active">[МЕНЮ]</a>
+                <a href="dosye.html">ДОСЬЕ</a>
+                <a href="objekty.html">ОБЪЕКТЫ</a>
+                <a href="personnel.html">ЛИЧНЫЕ ДЕЛА</a>
+                <a href="eksperimenty.html">ЭКСПЕРИМЕНТЫ</a>
+                <a href="d6-access.html">ПРОЕКТ Д-6</a>
+            </nav>
+            <main class="content paper">
+                <div class="stamp">Д6-АРХИВ</div>
+                <h1>НАВИГАЦИОННОЕ МЕНЮ</h1>
+                <div class="menu-grid">
+                    <div class="menu-item" onclick="window.location.href='dosye.html'">
+                        <h2>ДОСЬЕ</h2>
+                        <p>Информация о фракциях метро</p>
+                    </div>
+                    <div class="menu-item" onclick="window.location.href='objekty.html'">
+                        <h2>ОБЪЕКТЫ</h2>
+                        <p>Мутанты и аномалии</p>
+                    </div>
+                    <div class="menu-item" onclick="window.location.href='personnel.html'">
+                        <h2>ЛИЧНЫЕ ДЕЛА</h2>
+                        <p>Досье на известных личностей</p>
+                    </div>
+                    <div class="menu-item" onclick="window.location.href='eksperimenty.html'">
+                        <h2>ЭКСПЕРИМЕНТЫ</h2>
+                        <p>Секретные материалы Д-6</p>
+                    </div>
+                    <div class="menu-item" onclick="window.location.href='d6-access.html'" style="border-color: #a00; box-shadow: 0 0 20px #a00;">
+                        <h2 style="color: #ff5555;">ПРОЕКТ Д-6</h2>
+                        <p style="color: #ffaaaa;">СОВ. СЕКРЕТНО • ДОПУСК 5+</p>
+                    </div>
+                </div>
+            </main>
+            <footer>
+                <span class="access-level">УРОВЕНЬ ДОСТУПА: 2 • СЕКРЕТНО</span>
+                <span class="cursor-blink">_</span>
+            </footer>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        function updateDateTime() {
+    const now = new Date();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+    
+    const datetimeStr = '2033.' + month + '.' + day + ' • ' + hours + ':' + minutes + ':' + seconds;
+    
+    const el = document.getElementById('current-datetime');
+    if (el) el.textContent = datetimeStr;
+}
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+    </script>
+</body>
+</html>

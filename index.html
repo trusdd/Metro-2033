@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бункер-Д6 • Авторизация</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="crt">
+        <div class="terminal">
+            <header>
+                <div class="header-left">БУНКЕР-Д6 • СОВЕРШЕННО СЕКРЕТНО</div>
+                <div class="header-right" id="current-datetime">2033.04.22 • 06:37:19</div>
+            </header>
+            <main class="content paper">
+                <div class="stamp">Д6-АРХИВ</div>
+                <h1>ДОСТУП К ТЕРМИНАЛУ</h1>
+                <div class="auth-box">
+                    <label for="access-code">Введите код доступа к терминалу Д-6</label>
+                    <input type="password" id="access-code" placeholder="******" value="••••••">
+                    <button class="d6-button" onclick="login()">ВОЙТИ В СИСТЕМУ</button>
+                    <p class="hint">* код доступа: 06/11/2033</p>
+                </div>
+            </main>
+            <footer>
+                <span class="access-level">УРОВЕНЬ ДОСТУПА: 0 • ГОСТЬ</span>
+                <span class="cursor-blink">_</span>
+            </footer>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        function login() {
+            const loadingScreen = document.createElement('div');
+            loadingScreen.className = 'loading-screen';
+            loadingScreen.innerHTML = `
+                <div class="loading-text">УСТАНОВЛЕНИЕ СВЯЗИ...</div>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+            `;
+            document.body.appendChild(loadingScreen);
+            
+            setTimeout(() => {
+                loadingScreen.remove();
+                
+                const welcomeScreen = document.createElement('div');
+                welcomeScreen.className = 'welcome-screen';
+                welcomeScreen.innerHTML = `
+                    <div class="welcome-title">ДОБРО ПОЖАЛОВАТЬ</div>
+                    <div class="welcome-text">Уровень доступа: ГОСТЬ</div>
+                    <div class="welcome-text">Терминал Д-6 приветствует вас. Вы вошли в систему секретного бункера.</div>
+                    <div class="welcome-text">Для навигации используйте главное меню.</div>
+                    <button class="welcome-button" onclick="window.location.href='menu.html'">ПРОДОЛЖИТЬ</button>
+                `;
+                document.body.appendChild(welcomeScreen);
+            }, 2000);
+        }
+        
+       function updateDateTime() {
+    const now = new Date();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+    
+    const datetimeStr = '2033.' + month + '.' + day + ' • ' + hours + ':' + minutes + ':' + seconds;
+    
+    const el = document.getElementById('current-datetime');
+    if (el) el.textContent = datetimeStr;
+}
+        
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+    </script>
+</body>
+</html>

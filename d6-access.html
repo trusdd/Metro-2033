@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бункер-Д6 • ДОСТУП К ПРОЕКТУ</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .warning-log {
+            background: #1a0a0a;
+            border: 2px solid #a00;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-family: 'VT323', monospace;
+            font-size: 1.2rem;
+            color: #ff8888;
+        }
+        .log-line {
+            border-bottom: 1px dashed #a55;
+            padding: 5px 0;
+        }
+        .attempt-counter {
+            color: #ff5555;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="crt">
+        <div class="terminal">
+            <header>
+                <div class="header-left">БУНКЕР-Д6 • УРОВЕНЬ 5</div>
+                <div class="header-right" id="current-datetime">2143.04.22 • 06:37:19</div>
+            </header>
+            <div style="text-align: right; margin-bottom: 10px;">
+                <a href="menu.html" style="color: #ff6a4d; text-decoration: none; font-size: 1.2rem; border: 1px solid #a55; padding: 5px 15px;">← В МЕНЮ</a>
+            </div>
+            <main class="content paper">
+                <div class="stamp">СОВ. СЕКРЕТНО</div>
+                <h1>ЗАПРОС ДОСТУПА • ПРОЕКТ Д-6</h1>
+                
+                <div class="warning-log" id="log">
+                    <div class="log-line">> УСТАНОВЛЕНИЕ ЗАЩИЩЕННОГО СОЕДИНЕНИЯ...</div>
+                    <div class="log-line">> СЕРВЕР: Д-6/ОСОБЫЙ ОТДЕЛ</div>
+                    <div class="log-line">> ВАШ IP: 192.168.13.37</div>
+                    <div class="log-line">> ПРЕДЫДУЩИЕ ПОПЫТКИ: <span class="attempt-counter" id="attempt-count">0</span></div>
+                    <div class="log-line">> СТАТУС: ОЖИДАНИЕ КОДА</div>
+                </div>
+                
+                <div class="auth-box" style="max-width: 500px;">
+                    <label>ВВЕДИТЕ КОД ДОСТУПА</label>
+                    <input type="password" id="d6-password" placeholder="******" style="font-size: 2.5rem; letter-spacing: 5px; text-align: center;">
+                    <button class="d6-button" onclick="checkD6Password()">ПОДТВЕРДИТЬ</button>
+                    <p class="hint">* код выдается лично командованием</p>
+                    <p class="hint" style="color: #622;">Неверный код будет расценен как попытка взлома</p>
+                </div>
+            </main>
+            <footer>
+                <span class="access-level">УРОВЕНЬ ДОСТУПА: 0 • ГОСТЬ</span>
+                <span class="cursor-blink">_</span>
+            </footer>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        let attempts = 0;
+        const correctCodes = ["2033", "0511", "0611", "2312", "д6", "d6", "06032033", "2033д6", "д62033"];
+        
+        function updateLog(message, isError = false) {
+            const log = document.getElementById('log');
+            const newLine = document.createElement('div');
+            newLine.className = 'log-line';
+            newLine.innerHTML = '> ' + message;
+            if (isError) {
+                newLine.style.color = '#ff5555';
+                newLine.style.textShadow = '0 0 5px #f00';
+            }
+            log.appendChild(newLine);
+            log.scrollTop = log.scrollHeight;
+        }
+        
+        function checkD6Password() {
+            const pwd = document.getElementById('d6-password').value.toLowerCase().trim();
+            
+            if (correctCodes.includes(pwd)) {
+                updateLog('КОД ПРИНЯТ. ДОСТУП РАЗРЕШЕН. ПЕРЕАДРЕСАЦИЯ...');
+                updateLog('ДОБРО ПОЖАЛОВАТЬ, ОПЕРАТОР.');
+                
+                setTimeout(() => {
+                    window.location.href = "project-d6.html";
+                }, 1500);
+            } else {
+                attempts++;
+                document.getElementById('attempt-count').textContent = attempts;
+                updateLog('ОШИБКА: НЕВЕРНЫЙ КОД! Попытка #' + attempts, true);
+                
+                if (attempts >= 3) {
+                    updateLog('⚠️ ВНИМАНИЕ! ПРЕВЫШЕНО КОЛИЧЕСТВО ПОПЫТОК!', true);
+                    updateLog('⚠️ СЛУЖБА БЕЗОПАСНОСТИ ОПОВЕЩЕНА', true);
+                    updateLog('⚠️ ВАШИ ДАННЫЕ ЗАФИКСИРОВАНЫ', true);
+                    
+                    document.body.style.background = "#2a0000";
+                    document.querySelector('.crt').style.boxShadow = "0 0 100px #f00";
+                    
+                    setTimeout(() => {
+                        window.location.href = "menu.html";
+                    }, 3000);
+                }
+                
+                document.getElementById('d6-password').value = '';
+                document.getElementById('d6-password').style.borderColor = "#f00";
+                setTimeout(() => {
+                    document.getElementById('d6-password').style.borderColor = "#b33";
+                }, 500);
+            }
+        }
+        
+        function updateDateTime() {
+    const now = new Date();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+    
+    const datetimeStr = '2033.' + month + '.' + day + ' • ' + hours + ':' + minutes + ':' + seconds;
+    
+    const el = document.getElementById('current-datetime');
+    if (el) el.textContent = datetimeStr;
+}
+        
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+    </script>
+</body>
+</html>

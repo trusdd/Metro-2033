@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бункер-Д6 • Артем</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="crt">
+        <div class="terminal">
+            <header>
+                <div style="text-align: right; margin-bottom: 10px;">
+    <a href="menu.html" style="color: #ff6a4d; text-decoration: none; font-size: 1.2rem; border: 1px solid #a55; padding: 5px 15px;">← В МЕНЮ</a>
+</div>
+                <div class="header-left">БУНКЕР-Д6 • СОВЕРШЕННО СЕКРЕТНО</div>
+                <div class="header-right" id="current-datetime">2143.04.22 • 06:37:19</div>
+            </header>
+            <main class="content paper">
+                <div class="stamp">СОВ. СЕКРЕТНО</div>
+                <a href="personnel.html" style="color: #ff6a4d; text-decoration: none; font-size: 1.2rem;">← НАЗАД К ЛИЧНЫМ ДЕЛАМ</a>
+                <h1>АРТЕМ</h1>
+                
+                <div class="personnel-detail">
+                    <div class="personnel-header">
+                        <div class="personnel-photo-large">
+                            <img src="https://i.playground.ru/e/yk3fO235XZJFuJvJwuDQ1Q.jpeg"
+                                 alt="Артем" style="width: 100%; height: 100%; object-fit: cover; border: 3px solid #633; border-radius: 5px;">
+                        </div>
+                        <div class="personnel-info">
+                            <p><span class="info-label">СТАТУС:</span> <span class="status active">АКТИВЕН</span></p>
+                            <p><span class="info-label">УРОВЕНЬ ДОПУСКА:</span> 3</p>
+                            <p><span class="info-label">ПОСЛЕДНИЕ КООРДИНАТЫ:</span> ВДНХ (предположительно)</p>
+                            <p><span class="info-label">ФРАКЦИЯ:</span> Спарта</p>
+                            <p><span class="info-label">ВОЗРАСТ:</span> 20 лет</p>
+                        </div>
+                    </div>
+                    
+                    <div class="personnel-section">
+                        <h2>БИОГРАФИЯ</h2>
+                        <p>Родился в метро, на станции ВДНХ. Был найден младенцем у ворот станции. Воспитан жителями ВДНХ. Стал ключевой фигурой в событиях, связанных с Черными и Полисом. Выполнил миссию по уничтожению мутантов на Ботаническом саду.</p>
+                    </div>
+                    
+                    <div class="personnel-section">
+                        <h2>СПОСОБНОСТИ И НАВЫКИ</h2>
+                        <ul style="list-style: none; padding-left: 0;">
+                            <li>• Отличная стрелковая подготовка</li>
+                            <li>• Выживание в туннелях</li>
+                            <li>• Устойчивость к радиации (выше средней)</li>
+                            <li>• Скрытность, незаметность</li>
+                            <li>• Уникальная связь с Черными (предположительно)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="personnel-section">
+                        <h2>ВООРУЖЕНИЕ</h2>
+                        <ul style="list-style: none; padding-left: 0;">
+                            <li>• Автомат Калашникова (модифицированный)</li>
+                            <li>• Нож выживания</li>
+                            <li>• Фонарь, противогаз</li>
+                            <li>• Бронежилет легкого класса</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="personnel-section">
+                        <h2>ПРИМЕЧАНИЯ</h2>
+                        <p>Обладает высокой устойчивостью к пси-воздействиям. Рекомендуется для выполнения особых заданий. Доверие - высокое.</p>
+                    </div>
+                </div>
+            </main>
+            <footer>
+                <span class="access-level">УРОВЕНЬ ДОСТУПА: 4 • ОСОБОЙ ВАЖНОСТИ</span>
+                <span class="cursor-blink">_</span>
+            </footer>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        function updateDateTime() {
+    const now = new Date();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+    
+    const datetimeStr = '2033.' + month + '.' + day + ' • ' + hours + ':' + minutes + ':' + seconds;
+    
+    const el = document.getElementById('current-datetime');
+    if (el) el.textContent = datetimeStr;
+}
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+    </script>
+</body>
+</html>
